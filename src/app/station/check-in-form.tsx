@@ -55,16 +55,25 @@ export default function CheckInFormScreen() {
       <ThemedText type="title" style={styles.heading}>{label}</ThemedText>
 
       <ThemedText style={styles.label}>Vehicle</ThemedText>
-      <View style={[styles.vehicleCard, { backgroundColor: cardBg }]}>
+      {/* <View style={[styles.vehicleCard, { backgroundColor: cardBg }]}>
         <Image source={require('@/assets/images/icon.png')} style={styles.carIcon} />
-        {/* <Image source={require('@/assets/images/car-icon.png')} style={styles.carIcon} /> */}
+        
         <View style={{ flex: 1 }}>
           <ThemedText style={{ fontWeight: '700' }}>Tesla</ThemedText>
           <ThemedText style={{ opacity: 0.6 }}>Model S · 40</ThemedText>
         </View>
         <ThemedText style={{ color: buttonColor, fontWeight: '600' }}>Change</ThemedText>
-      </View>
-
+      </View> */}
+<View style={[styles.vehicleCard, { backgroundColor: cardBg }]}>
+  <View style={[styles.carIconWrap, { backgroundColor: buttonColor + '20' }]}>
+    <Ionicons name="car-sport" size={24} color={buttonColor} />
+  </View>
+  <View style={{ flex: 1 }}>
+    <ThemedText style={{ fontWeight: '700' }}>Tesla</ThemedText>
+    <ThemedText style={{ opacity: 0.6 }}>Model S · 40</ThemedText>
+  </View>
+  <ThemedText style={{ color: buttonColor, fontWeight: '600' }}>Change</ThemedText>
+</View>
       <ThemedText style={styles.label}>Comment</ThemedText>
       <TextInput
         multiline
@@ -109,14 +118,36 @@ export default function CheckInFormScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, paddingTop: 60 },
+  container: { flex: 1, 
+    padding: 24, 
+    paddingTop: 60 },
   backBtn: { marginBottom: 20 },
-  heading: { fontSize: 26, marginBottom: 24 },
-  label: { fontWeight: '600', marginBottom: 8, marginTop: 16 },
-  vehicleCard: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, padding: 14 },
-  carIcon: { width: 40, height: 40 },
-  commentInput: { borderBottomWidth: 1, paddingVertical: 10, fontSize: 15, minHeight: 80, textAlignVertical: 'top' },
-  input: { borderBottomWidth: 1, paddingVertical: 10, fontSize: 15 },
+  heading: { fontSize: 26, 
+              marginBottom: 24 },
+  label: { fontWeight: '600', 
+            marginBottom: 8, 
+            marginTop: 16 },
+  vehicleCard: { flexDirection: 'row', 
+    alignItems: 'center', 
+    gap: 12, 
+    borderRadius: 14, 
+    padding: 14 },
+  carIcon: { width: 40, 
+    height: 40 },
+  commentInput: { borderBottomWidth: 1, 
+    paddingVertical: 10, 
+    fontSize: 15, 
+    minHeight: 80, 
+    textAlignVertical: 'top' },
+  input: { borderBottomWidth: 1, 
+    paddingVertical: 10, fontSize: 15 },
   submitBtn: { borderRadius: 30, paddingVertical: 16, alignItems: 'center', marginTop: 40 },
   submitBtnText: { color: '#fff', fontWeight: '600' },
+  carIconWrap: {
+  width: 40,
+  height: 40,
+  borderRadius: 12,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
 });

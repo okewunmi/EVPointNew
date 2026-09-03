@@ -5,7 +5,7 @@ import { ThemedText } from '@/components/ThemedText';
 export default function Stations() {
   return (
     <ThemedView style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <ThemedText type="title">EV Charge Stations</ThemedText>
+      <ThemedText type="title">account</ThemedText>
     </ThemedView>
   );
 }
