@@ -18,7 +18,8 @@ export default function RouteActiveScreen() {
     <View style={styles.container}>
       <MapView style={StyleSheet.absoluteFill} initialRegion={{ ...origin, latitudeDelta: 0.03, longitudeDelta: 0.03 }}>
         <Marker coordinate={origin}>
-          <Image source={require('@/assets/images/car-top-icon.png')} style={styles.carIcon} />
+          <Image source={require('@/assets/images/icon.png')} style={styles.carIcon} />
+          {/* <Image source={require('@/assets/images/car-top-icon.png')} style={styles.carIcon} /> */}
         </Marker>
         <Marker coordinate={destination}>
           <View style={[styles.pin, { backgroundColor: buttonColor }]}>

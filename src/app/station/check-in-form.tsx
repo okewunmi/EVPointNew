@@ -56,7 +56,8 @@ export default function CheckInFormScreen() {
 
       <ThemedText style={styles.label}>Vehicle</ThemedText>
       <View style={[styles.vehicleCard, { backgroundColor: cardBg }]}>
-        <Image source={require('@/assets/images/car-icon.png')} style={styles.carIcon} />
+        <Image source={require('@/assets/images/icon.png')} style={styles.carIcon} />
+        {/* <Image source={require('@/assets/images/car-icon.png')} style={styles.carIcon} /> */}
         <View style={{ flex: 1 }}>
           <ThemedText style={{ fontWeight: '700' }}>Tesla</ThemedText>
           <ThemedText style={{ opacity: 0.6 }}>Model S · 40</ThemedText>

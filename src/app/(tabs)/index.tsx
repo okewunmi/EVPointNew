@@ -251,7 +251,7 @@ export default function HomeScreen() {
             {coords && (
               <Marker coordinate={coords}>
                 <View style={styles.userAvatarWrap}>
-                  <Image source={require('@/assets/images/default-avatar.png')} style={styles.userAvatar} />
+                  <Image source={require('@/assets/images/icon.png')} style={styles.userAvatar} />
                 </View>
               </Marker>
             )}
