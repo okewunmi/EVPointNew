@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "EVPointNew",
-    "slug": "EVPointNew",
+    "name": "EVPoint",
+    "slug": "EVPoint",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "evpointnew",
+    "scheme": "evpoint",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -17,7 +17,13 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.fourfive.EVPoint",
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR_ACTUAL_API_KEY_HERE"
+        }
+      }
     },
     "web": {
       "output": "static",
@@ -32,11 +38,21 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-web-browser",
+      "@react-native-google-signin/google-signin",
+      "expo-status-bar",
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "1756efcd-ca20-4dc5-9339-86658b3f0395"
+      }
     }
   }
 }
