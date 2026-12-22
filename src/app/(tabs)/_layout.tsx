@@ -36,7 +36,7 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, size }) => <Octicons name="home-fill" size={size} color={color} />,
-          // tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />,
+          
         }}
       />
       <Tabs.Screen
@@ -44,7 +44,7 @@ export default function TabLayout() {
         options={{
           title: 'Saved',
           tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="bookmark-minus-outline" size={size} color={color} />,
-          // tabBarIcon: ({ color, size }) => <Ionicons name="bookmark" size={size} color={color} />,
+          
         }}
       />
       <Tabs.Screen

@@ -51,8 +51,22 @@ export default function SplashScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  logoGroup: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20 },
-  icon: { marginTop: 240 },
-  spinner: { marginTop: 200 },
+  container: { 
+    flex: 1, 
+    alignItems: 'center', 
+    justifyContent: 
+    'center' 
+  },
+  logoGroup: { 
+    flexDirection: 'column',
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    gap: 20 
+  },
+  icon: { 
+    marginTop: 240 
+  },
+  spinner: { 
+    marginTop: 200 
+  },
 });
