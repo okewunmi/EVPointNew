@@ -34,17 +34,17 @@ export default function TabLayout() {
         tabBarInactiveTintColor: Colors[colorScheme].tabIconDefault,
         headerShown: false,
         tabBarStyle: {
-          height: 64 + insets.bottom,
-          paddingTop: 10,
+          height: 84 + insets.bottom,
+          paddingTop: 4,
           paddingBottom: insets.bottom > 0 ? insets.bottom : 10,
           backgroundColor: Colors[colorScheme].background,
-          borderTopWidth: 1,
+          // borderTopWidth: 1,
           borderTopColor: colorScheme === "dark" ? "#2A2D36" : "#EEEEEE",
         },
         tabBarLabelStyle: {
-          fontSize: 12,
+          fontSize: 10,
           fontWeight: "500",
-          marginTop: 2,
+          // marginTop: 2,
         },
       }}
     >
