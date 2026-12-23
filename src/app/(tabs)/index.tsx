@@ -84,6 +84,7 @@ export default function HomeScreen() {
 
           <View style={styles.searchOverlay}>
             <Pressable style={[styles.searchBox, { backgroundColor: cardBg }]} onPress={() => router.push('/search')}>
+            {/* <Pressable style={[styles.searchBox, { backgroundColor: cardBg }]} onPress={() => router.push('/search')}> */}
               <Ionicons name="search" size={20} color="#999" />
               <ThemedText style={{ marginLeft: 8, opacity: 0.5 }}>Search station</ThemedText>
             </Pressable>
@@ -160,31 +161,35 @@ const styles = StyleSheet.create({
   },
   searchOverlay: {
     position: 'absolute',
-    top: 60,
+    top: 50,
     left: 16,
     right: 16,
     flexDirection: 'row',
-    gap: 10
+    gap: 10,
+  
   },
   searchRow: {
     flexDirection: 'row',
     gap: 10,
-    paddingTop: 60,
+    paddingTop: 50,
     paddingHorizontal: 16,
-    marginBottom: 16
+    marginBottom: 16,
+
   },
   searchBox: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 16,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 14
+    paddingVertical: 14,
+    
+    
   },
   iconBtn: {
     width: 52,
     height: 52,
-    borderRadius: 16,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center'
   },
