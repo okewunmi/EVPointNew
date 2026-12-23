@@ -1,6 +1,6 @@
 import { Tabs, Redirect } from "expo-router";
 import { Ionicons, MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
-import { ActivityIndicator } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { useAuth } from "@/context/AuthContext";
@@ -38,7 +38,7 @@ export default function TabLayout() {
           paddingTop: 4,
           paddingBottom: insets.bottom > 0 ? insets.bottom : 10,
           backgroundColor: Colors[colorScheme].background,
-          // borderTopWidth: 1,
+           borderTopWidth: 1,
           borderTopColor: colorScheme === "dark" ? "#2A2D36" : "#EEEEEE",
         },
         tabBarLabelStyle: {
@@ -53,7 +53,7 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color, size }) => (
-            <Octicons name="home-fill" size={size} color={color} />
+            <Octicons name="home-fill" size={22} color={color} />
           ),
         }}
       />
@@ -64,7 +64,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons
               name="bookmark-minus-outline"
-              size={size}
+              size={22}
               color={color}
             />
           ),
@@ -75,7 +75,7 @@ export default function TabLayout() {
         options={{
           title: "My Booking",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="checkbox-outline" size={size} color={color} />
+            <Ionicons name="checkbox-outline" size={22} color={color} />
           ),
           // tabBarIcon: ({ color, size }) => <Ionicons name="settings" size={size} color={color} />,
         }}
@@ -85,7 +85,7 @@ export default function TabLayout() {
         options={{
           title: "My Wallet",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="wallet" size={size} color={color} />
+            <Ionicons name="wallet" size={22} color={color} />
           ),
           // tabBarIcon: ({ color, size }) => <Ionicons name="settings" size={size} color={color} />,
         }}
@@ -95,11 +95,12 @@ export default function TabLayout() {
         options={{
           title: "My Account",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
+            <Ionicons name="person" size={22} color={color} />
           ),
           // tabBarIcon: ({ color, size }) => <Ionicons name="settings" size={size} color={color} />,
         }}
       />
+    
     </Tabs>
   );
 }
