@@ -319,7 +319,8 @@ const DEFAULT_REGION = { latitude: 6.5244, longitude: 3.3792, latitudeDelta: 0.2
 
 // Shows roads and street names, hides shops, landmarks and transit (Google Maps)
 const ROADS_ONLY_STYLE = [
-  { elementType: 'geometry', stylers: [{ color: '#E3F6EC' }] },
+  { elementType: 'geometry', stylers: [{ color: '#cbffe3' }] },
+  // { elementType: 'geometry', stylers: [{ color: '#e0ffef' }] },
   { elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
   { featureType: 'poi', stylers: [{ visibility: 'off' }] },
   { featureType: 'transit', stylers: [{ visibility: 'off' }] },
@@ -382,7 +383,10 @@ export default function HomeScreen() {
     if (coords) recenterMap();
   }, [coords]);
 
-  const pinColor = (s: Station) => (s.status === 'available' ? green : RED);
+  const AMBER = '#F5A623';
+
+const pinColor = (s: Station) =>
+  s.status === 'available' ? green : s.status === 'in_use' ? AMBER : RED;
 
   const searchBar = (
     <View style={styles.searchRow}>
@@ -411,7 +415,7 @@ export default function HomeScreen() {
             style={StyleSheet.absoluteFill}
             initialRegion={coords ? { ...coords, latitudeDelta: 0.02, longitudeDelta: 0.02 } : DEFAULT_REGION}
             customMapStyle={Platform.OS === 'android' ? ROADS_ONLY_STYLE : undefined}
-            showsPointsOfInterest={false}
+            showsPointsOfInterests={false}
             showsBuildings={false}
             toolbarEnabled={false}
           >
@@ -443,7 +447,7 @@ export default function HomeScreen() {
             {searchBar}
           </View>
 
-          {selectedStation ? (
+          {/* {selectedStation ? (
             <View style={styles.previewWrap}>
               <StationPreviewCard
                 station={selectedStation}
@@ -458,7 +462,24 @@ export default function HomeScreen() {
               {fab('git-network-outline', () => router.push('/route-planner'))}
               {fab('locate', recenterMap)}
             </View>
-          )}
+          )} */}
+
+          <View style={styles.bottomArea}>
+            <View style={styles.mapFabRow}>
+              {fab('list', () => setViewMode('list'))}
+              {fab('git-network-outline', () => router.push('/route-planner'))}
+              {fab('locate', recenterMap)}
+            </View>
+
+            {selectedStation && (
+              <StationPreviewCard
+                station={selectedStation}
+                distanceKm={distanceTo(selectedStation)}
+                onDirections={() => router.push({ pathname: '/directions/[id]', params: { id: selectedStation.id } })}
+                onClose={() => setSelectedStation(null)}
+              />
+            )}
+          </View>
         </>
       ) : (
         <View style={[styles.listContainer, { paddingTop: insets.top + 16 }]}>
@@ -606,4 +627,6 @@ const styles = StyleSheet.create({
     opacity: 0.5, 
     marginTop: 40 
   },
+  bottomArea: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+mapFabRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: 12, paddingHorizontal: 16, marginBottom: 16 },
 });
