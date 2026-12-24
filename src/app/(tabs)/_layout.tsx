@@ -34,13 +34,28 @@ export default function TabLayout() {
         tabBarInactiveTintColor: Colors[colorScheme].tabIconDefault,
         headerShown: false,
         tabBarStyle: {
-          height: 84 + insets.bottom,
+          height: 80 + insets.bottom,
           paddingTop: 4,
           paddingBottom: insets.bottom > 0 ? insets.bottom : 10,
           backgroundColor: Colors[colorScheme].background,
-           borderTopWidth: 1,
+          //  borderTopWidth: 1,
           borderTopColor: colorScheme === "dark" ? "#2A2D36" : "#EEEEEE",
         },
+        tabBarBackground: () => (
+          <View style={{ flex: 1, backgroundColor: Colors[colorScheme].background }}>
+            <View
+              style={{
+                position: "absolute",
+                bottom: 8,
+                alignSelf: "center",
+                width: "35%",
+                height: 4,
+                borderRadius: 2,
+                backgroundColor: colorScheme === "dark" ? "#4A4D56" : "#C8C8C8",
+              }}
+            />
+          </View>
+        ),
         tabBarLabelStyle: {
           fontSize: 10,
           fontWeight: "500",
