@@ -234,7 +234,10 @@ const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>(tab ?? 'Info')
         <Pressable style={[styles.scanBtn, { backgroundColor: cardBg }]}>
           <Ionicons name="scan-outline" size={24} color={green} />
         </Pressable>
-        <Pressable style={[styles.bookBtn, { backgroundColor: green }]}>
+        <Pressable
+          style={[styles.bookBtn, { backgroundColor: green }]}
+          onPress={() => router.push({ pathname: '/book/[id]', params: { id } })}
+        >
           <ThemedText style={[styles.bold, { color: '#fff' }]}>Book</ThemedText>
         </Pressable>
       </View>
@@ -267,5 +270,5 @@ const styles = StyleSheet.create({
   mapBox: { height: 160, borderRadius: 16, overflow: 'hidden', marginTop: 10 },
   bookBar: { flexDirection: 'row', gap: 12, paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1 },
   scanBtn: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
-  bookBtn: { flex: 1, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
+  bookBtn: { flex: 1, height: 48, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
 });
