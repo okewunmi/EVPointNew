@@ -421,7 +421,7 @@ export default function HomeScreen() {
                 <Circle center={coords} radius={300} strokeWidth={0} fillColor="rgba(1,183,99,0.12)" />
                 <Marker coordinate={coords} anchor={{ x: 0.5, y: 0.5 }}>
                   <View style={styles.avatarWrap}>
-                    <Image source={require('@/assets/images/icon.png')} style={styles.avatar} />
+                    <Image source={require('@/assets/images/current-location.png')} style={styles.avatar} />
                     
                   </View>
                 </Marker>
