@@ -75,7 +75,7 @@ export default function SearchScreen() {
             style={styles.searchInput}
           />
         </View>
-        <Pressable style={[styles.filterBtn, { backgroundColor: '#f2f2f2' }]} onPress={() => router.push('/FilterScreen')}>
+        <Pressable style={[styles.filterBtn, { backgroundColor: '#f2f2f2' }]} onPress={() => router.push('/filter')}>
           <Ionicons name="options-outline" size={22} color={buttonColor} />
         </Pressable>
       </View>
