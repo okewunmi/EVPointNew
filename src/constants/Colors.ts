@@ -12,6 +12,8 @@ export const Colors = {
     card: '#f2f2f2',
     loading: '#01B763',
     button: '#01B763',
+    surface: '#FAFAFA',
+    border: '#EDEDED',
   },
   dark: {
     text: '#ECEDEE',
@@ -23,5 +25,7 @@ export const Colors = {
     card: '#2A2D36',
     loading: '#01B763',
     button: '#01B763',
+    surface: '#2A2D36',
+    border: '#353945',
   },
 };
