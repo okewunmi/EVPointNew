@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ScrollView, Pressable, Image, StyleSheet, View, Share } from 'react-native';
+import { ScrollView, Pressable, Image, StyleSheet, View, Share, ActivityIndicator } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -71,8 +71,12 @@ const [toast, setToast] = useState('');
   setToast(favorited ? 'Removed from bookmarks' : 'Added to bookmarks!');
 };
 
-  if (!station) return <ThemedView style={{ flex: 1 }} />;
 
+  if (!station) return (
+  <ThemedView style={{ flex: 1, justifyContent: 'center' }}>
+    <ActivityIndicator size="large" />
+  </ThemedView>
+);
 
   const status = station.status === 'available' ? 'Available' : station.status === 'in_use' ? 'In Use' : 'Unavailable';
   const rating = Number(station.rating) || 0;
