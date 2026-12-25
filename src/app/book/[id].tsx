@@ -41,7 +41,7 @@ const timeLabel = (m: number) =>
 const hourLabel = (h: number) => `${h} ${h === 1 ? 'Hour' : 'Hours'}`;
 
 export default function BookingScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, chargerId } = useLocalSearchParams<{ id: string; chargerId?: string }>();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const [vehicles, setVehicles] = useState<any[]>([]);
@@ -65,7 +65,11 @@ export default function BookingScreen() {
   useEffect(() => {
     if (!id) return;
     getStationDetail(id).then(({ data }) => setStation(data));
-    getStationChargers(id).then(({ data }) => setChargers(data ?? []));
+    getStationChargers(id).then(({ data }) => {
+      setChargers(data ?? []);
+      const chosen = (data ?? []).findIndex((c: any) => c.id === chargerId);
+      if (chosen >= 0) setCharger(chosen);
+    });
   }, [id]);
 
   // Reloads after returning from Add Vehicle

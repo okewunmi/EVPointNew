@@ -44,7 +44,9 @@ export default function ReviewsTab({ stationId, stationRating, reviewCount }: { 
           <ThemedText style={styles.bigRating}>{stationRating}</ThemedText>
           <View style={styles.starsRow}>
             {[1, 2, 3, 4, 5].map((i) => (
-              <Ionicons key={i} name={i <= Math.round(stationRating) ? 'star' : 'star-outline'} size={16} color="#F5A623" />
+              <Ionicons key={i} name={stationRating >= i - 0.25 ? 'star' : stationRating >= i - 0.75 ? 'star-half' : 'star-outline'} size={16} color="#F5A623" />
+              // <Ionicons key={i} name={i <= Math.round(stationRating) ? 'star' : 'star-outline'} size={16} color="#F5A623" />
+              
             ))}
           </View>
           <ThemedText style={styles.reviewCount}>({reviewCount} reviews)</ThemedText>
@@ -96,7 +98,7 @@ export default function ReviewsTab({ stationId, stationRating, reviewCount }: { 
                 <ThemedText style={{ fontWeight: '700' }}>{review.profiles?.full_name ?? 'Anonymous'}</ThemedText>
                 <View style={styles.starsRow}>
                   {[1, 2, 3, 4, 5].map((i) => (
-                    <Ionicons key={i} name={i <= review.rating ? 'star' : 'star-outline'} size={12} color="#F5A623" />
+                    <Ionicons key={i} name={review.rating >= i - 0.25 ? 'star' : review.rating >= i - 0.75 ? 'star-half' : 'star-outline'} size={12} color="#F5A623" />
                   ))}
                   <ThemedText style={styles.smallText}> ({review.rating})</ThemedText>
                 </View>
