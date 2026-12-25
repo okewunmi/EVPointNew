@@ -116,7 +116,7 @@ const pinColor = (s: Station) =>
         <Ionicons name="search-outline" size={20} color="#999" />
         <ThemedText style={styles.searchText}>Search station</ThemedText>
       </Pressable>
-      <Pressable style={[styles.filterBtn, { backgroundColor: fieldBg }]} onPress={() => router.push('/filter')}>
+      <Pressable style={[styles.filterBtn, { backgroundColor: fieldBg }]} onPress={() => router.push('/FilterScreen')}>
         <Ionicons name="options-outline" size={24} color={green} />
       </Pressable>
     </View>
