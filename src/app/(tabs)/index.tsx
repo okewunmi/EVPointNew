@@ -13,6 +13,7 @@ import { getDistanceKm } from '@/lib/geo';
 import { useLocationPermission } from '@/hooks/useLocationPermission';
 import EnableLocationModal from '@/components/EnableLocationModal';
 import StationPreviewCard from '@/components/StationPreviewCard';
+import { useFilteredStations, useFilters } from '@/lib/filters';
 
 type Station = {
   id: string;
@@ -70,17 +71,26 @@ export default function HomeScreen() {
   const green = useThemeColor({}, 'button');
   const borderColor = useThemeColor({ light: '#eee', dark: '#2A2D36' }, 'icon');
 
-  useEffect(() => {
-    getNearbyStations().then(({ data }) => setStations(data ?? []));
-  }, []);
+
+  // useEffect(() => {
+  //   getNearbyStations().then(({ data }) => setStations(data ?? []));
+  // }, []);
+useEffect(() => {
+  getNearbyStations().then(({ data, error }) => {
+    console.log('stations loaded:', data?.length, error);
+    setStations(data ?? []);
+  });
+}, []);
 
   const distanceTo = (s: Station) =>
     coords ? getDistanceKm(coords.latitude, coords.longitude, s.latitude, s.longitude) : undefined;
 
   // Nearest first once we know where the user is
-  const sortedStations = coords
-    ? [...stations].sort((a, b) => distanceTo(a)! - distanceTo(b)!)
-    : stations;
+  const filters = useFilters();
+  const visible = useFilteredStations(stations);
+  const sortedStations = coords && filters.useLocation
+    ? [...visible].sort((a, b) => distanceTo(a)! - distanceTo(b)!)
+    : visible;
 
   const recenterMap = () => {
     if (!coords) {
@@ -130,6 +140,8 @@ const pinColor = (s: Station) =>
             showsPointsOfInterests={false}
             showsBuildings={false}
             toolbarEnabled={false}
+            showsTraffic={filters.traffic}
+            mapType={filters.mapType}
           >
             {coords && (
               <>
@@ -143,7 +155,9 @@ const pinColor = (s: Station) =>
                 </Marker>
               </>
             )}
-            {stations.map((station) => (
+
+            {visible.map((station) => (
+            // {stations.map((station) => (
               <Marker
                 key={station.id}
                 coordinate={{ latitude: station.latitude, longitude: station.longitude }}
@@ -180,11 +194,16 @@ const pinColor = (s: Station) =>
         <View style={[styles.listContainer, { paddingTop: insets.top + 16 }]}>
           {searchBar}
           <FlatList
-            data={sortedStations}
+           data={sortedStations}
             keyExtractor={(item) => item.id}
             contentContainerStyle={{ paddingTop: 8, paddingBottom: 90 }}
             showsVerticalScrollIndicator={false}
-            ListEmptyComponent={<ThemedText style={styles.empty}>No stations to show yet</ThemedText>}
+            // ListEmptyComponent={<ThemedText style={styles.empty}>No stations to show yet</ThemedText>}
+            ListEmptyComponent={
+              <ThemedText style={styles.empty}>
+                {stations.length ? 'No stations match your filters' : 'No stations to show yet'}
+              </ThemedText>
+}
             renderItem={({ item }) => (
               <Pressable
                 style={[styles.row, { borderBottomColor: borderColor }]}
