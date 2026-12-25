@@ -117,7 +117,7 @@ export default function SearchScreen() {
           <View style={[styles.notFoundIcon, { backgroundColor: buttonColor }]}>
             {/* <Ionicons name="sad-outline" size={70} color="#fff" /> */}
             <Image
-                      source={require('@/assets/images/signin-illustration.png')}
+                      source={require('@/assets/images/not-found.png')}
                       style={styles.illustration}
                       resizeMode="contain"
               />
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   historyHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   historyRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: 1 },
   notFoundWrap: { alignItems: 'center', marginTop: 60, paddingHorizontal: 20 },
-  notFoundIcon: { width: 120, height: 120, borderRadius: 60, alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
+  notFoundIcon: {  alignItems: 'center', justifyContent: 'center',  },
   notFoundTitle: { fontSize: 22, marginBottom: 12 },
   notFoundText: { textAlign: 'center', opacity: 0.6, lineHeight: 22 },
   resultRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1 },
