@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TextInput, Pressable, FlatList, StyleSheet, View } from 'react-native';
+import { TextInput, Pressable, FlatList, StyleSheet, View , Image} from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedView } from '@/components/ThemedView';
@@ -115,7 +115,12 @@ export default function SearchScreen() {
       {searched && results !== null && results.length === 0 && (
         <View style={styles.notFoundWrap}>
           <View style={[styles.notFoundIcon, { backgroundColor: buttonColor }]}>
-            <Ionicons name="sad-outline" size={70} color="#fff" />
+            {/* <Ionicons name="sad-outline" size={70} color="#fff" /> */}
+            <Image
+                      source={require('@/assets/images/signin-illustration.png')}
+                      style={styles.illustration}
+                      resizeMode="contain"
+              />
           </View>
           <ThemedText type="title" style={styles.notFoundTitle}>Not Found</ThemedText>
           <ThemedText style={styles.notFoundText}>
@@ -163,4 +168,5 @@ const styles = StyleSheet.create({
   notFoundText: { textAlign: 'center', opacity: 0.6, lineHeight: 22 },
   resultRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1 },
   pin: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  illustration: { width: 240, height: 240, marginBottom: 20 },
 });
