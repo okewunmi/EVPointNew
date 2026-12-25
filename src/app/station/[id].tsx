@@ -23,14 +23,14 @@ const AMENITY_ICONS: Record<string, keyof typeof MaterialCommunityIcons.glyphMap
 };
 
 export default function StationDetailScreen() {
-  // const { id } = useLocalSearchParams<{ id: string }>();
+const { id, tab, data } = useLocalSearchParams<{ id: string; tab?: (typeof TABS)[number]; data?: string }>();
   const { user } = useAuth();
   const { coords } = useLocationPermission();
   const insets = useSafeAreaInsets();
-  const [station, setStation] = useState<any>(null);
+const [station, setStation] = useState<any>(() => (data ? JSON.parse(data) : null));
   const [hours, setHours] = useState<any[]>([]);
   const [amenities, setAmenities] = useState<any[]>([]);
-  // const [activeTab, setActiveTab] = useState<typeof TABS[number]>('Info');
+const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>(tab ?? 'Info');
   const [favorited, setFavorited] = useState(false);
   const [trip, setTrip] = useState<{ km: number; minutes: number } | null>(null);
   const [hoursOpen, setHoursOpen] = useState(true);
@@ -41,8 +41,7 @@ const [toast, setToast] = useState('');
   const cardBg = useThemeColor({}, 'card');
   const text = useThemeColor({}, 'text');
   const line = useThemeColor({ light: '#eee', dark: '#2A2D36' }, 'icon');
-const { id, tab } = useLocalSearchParams<{ id: string; tab?: (typeof TABS)[number] }>();
-const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>(tab ?? 'Info');
+
 
   useEffect(() => {
     if (!id) return;

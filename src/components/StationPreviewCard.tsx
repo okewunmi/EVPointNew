@@ -143,7 +143,9 @@ export default function StationPreviewCard({ station, distanceKm, etaMin, charge
   const status =
     station.status === 'available' ? 'Available' : station.status === 'in_use' ? 'In Use' : 'Unavailable';
 
-  const openDetails = () => router.push({ pathname: '/station/[id]', params: { id: station.id } });
+  // const openDetails = () => router.push({ pathname: '/station/[id]', params: { id: station.id } });
+const openDetails = () =>
+  router.push({ pathname: '/station/[id]', params: { id: station.id, data: JSON.stringify(station) } });
 
   const starName = (i: number) =>
     rating >= i - 0.25 ? 'star' : rating >= i - 0.75 ? 'star-half' : 'star-outline';
