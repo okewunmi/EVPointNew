@@ -54,7 +54,7 @@ export default function PaymentScreen() {
       <ThemedText selectable style={styles.value}>{value}</ThemedText>
     </ThemedView>
   );
-  const canUpload = !!account && ['awaiting_payment', 'rejected'].includes(booking.status);
+  const canUpload = !!account && ['awaiting_payment', 'rejected', 'expired'].includes(booking.status);
 
   return (
     <ThemedView style={{ flex: 1 }}>
@@ -70,6 +70,9 @@ export default function PaymentScreen() {
           </>
         ) : <ThemedText>This station has no payment account yet. Do not pay.</ThemedText>}
         {line('Status', booking.status.replace('_', ' '))}
+        {booking.status === 'awaiting_payment' && <ThemedText>Pay and upload your receipt within 1 hour, or the slot may be released.</ThemedText>}
+        {booking.status === 'rejected' && <ThemedText>The station rejected this receipt. Contact them or upload the correct one.</ThemedText>}
+        {booking.status === 'expired' && <ThemedText>This booking expired. Upload a receipt only if you have already paid.</ThemedText>}
         {canUpload && (
           <Pressable disabled={busy} onPress={upload} style={[styles.button, { backgroundColor: green, opacity: busy ? 0.5 : 1 }]}>
             <ThemedText style={styles.white}>{busy ? 'Uploading…' : 'Upload receipt'}</ThemedText>

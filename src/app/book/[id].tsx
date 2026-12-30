@@ -26,15 +26,9 @@ const plugIcon = (type: string) => {
   return 'ev-plug-type2';
 };
 
-const PAYMENTS = [
-  { name: 'E-Wallet', icon: 'wallet' },
-  { name: 'Google Pay', icon: 'logo-google' },
-  { name: 'Apple Pay', icon: 'logo-apple' },
-  { name: 'Card', icon: 'card' },
-] as const;
 const TIMES = Array.from({ length: 48 }, (_, i) => i * 30); // minutes after midnight
 const HOURS = [1, 2, 3, 4];
-const TITLES = ['Select Your Vehicle', 'Select Charger', 'Booking', 'Select Payment Method', 'Review Summary'];
+const TITLES = ['Select Your Vehicle', 'Select Charger', 'Booking', 'Review Summary'];
 
 const timeLabel = (m: number) =>
   `${Math.floor(m / 60) % 12 || 12}:${m % 60 ? '30' : '00'} ${m < 720 ? 'AM' : 'PM'}`;
@@ -50,7 +44,7 @@ export default function BookingScreen() {
   const [station, setStation] = useState<any>(null);
   const [vehicle, setVehicle] = useState(0);
   const [charger, setCharger] = useState(0);
-  const [payment, setPayment] = useState(0);
+  const [saving, setSaving] = useState(false);
   const [date, setDate] = useState<Date | null>(null);
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [time, setTime] = useState<number | null>(null);
@@ -143,14 +137,6 @@ export default function BookingScreen() {
     );
   };
 
-  const paymentRow = (i: number, onPress?: () => void) => (
-    <Pressable key={i} style={card} onPress={onPress}>
-      <Ionicons name={PAYMENTS[i].icon} size={30} color={green} />
-      <ThemedText style={[styles.big, { flex: 1 }]}>{PAYMENTS[i].name}</ThemedText>
-      {onPress && radio(payment === i)}
-    </Pressable>
-  );
-
   const dropdown = (key: 'time' | 'hours', label: string, options: number[], format: (n: number) => string, pick: (n: number) => void) => (
     <View>
       <Pressable style={[styles.select, { borderBottomColor: green }]} onPress={() => setOpen(open === key ? null : key)}>
@@ -176,10 +162,26 @@ export default function BookingScreen() {
     </View>
   );
 
-  const next = () => {
-    if (step < 4) return setStep(step + 1);
-    // TODO: save the booking and handle payment
-    Alert.alert('Booking not saved yet', 'Saving and payment still need to be connected.');
+  const amount = Number(chargers[charger]?.price_per_hour ?? 0) * hours;
+
+  const next = async () => {
+    if (step < 3) return setStep(step + 1);
+    if (!user) return Alert.alert('Sign in to book');
+    const v = vehicles[vehicle];
+    setSaving(true);
+    const { data, error } = await supabase.from('bookings').insert({
+      station_id: id,
+      charger_id: chargers[charger].id,
+      vehicle: [v.brand_name, v.model_name].filter(Boolean).join(' '),
+      starts_at: new Date(date!.getTime() + time! * 60000).toISOString(),
+      hours,
+    }).select('id').single();
+    setSaving(false);
+    if (error) {
+      // 23P01: the database found an overlapping booking
+      return Alert.alert('Could not book', error.code === '23P01' ? 'That charger is already booked at this time.' : error.message);
+    }
+    router.replace({ pathname: '/payment/[id]', params: { id: data.id } });
   };
 
   return (
@@ -240,9 +242,7 @@ export default function BookingScreen() {
           </>
         )}
 
-        {step === 3 && PAYMENTS.map((_, i) => paymentRow(i, () => setPayment(i)))}
-
-        {step === 4 && (
+        {step === 3 && (
           <>
             <ThemedText style={styles.bold}>Vehicle</ThemedText>
             {vehicleRow(vehicle)}
@@ -260,17 +260,15 @@ export default function BookingScreen() {
               {summary('Booking Date', date?.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) ?? '')}
               {summary('Time of Arrival', time === null ? '' : timeLabel(time))}
               {summary('Charging Duration', hourLabel(hours))}
-              {summary('Amount', 'Not set yet')}
+              {summary('Amount', amount > 0 ? `₦${amount.toLocaleString()}` : 'No price set')}
             </View>
-            <ThemedText style={styles.bold}>Selected Payment Method</ThemedText>
-            {paymentRow(payment)}
           </>
         )}
       </ScrollView>
 
       <View style={[styles.footer, { borderTopColor: line, paddingBottom: insets.bottom + 16 }]}>
-        <Pressable disabled={!ready} onPress={next} style={[styles.button, { backgroundColor: green, opacity: ready ? 1 : 0.5 }]}>
-          <ThemedText style={[styles.bold, { color: '#fff' }]}>{step === 4 ? 'Confirm Booking' : 'Continue'}</ThemedText>
+        <Pressable disabled={!ready || saving} onPress={next} style={[styles.button, { backgroundColor: green, opacity: ready && !saving ? 1 : 0.5 }]}>
+          <ThemedText style={[styles.bold, { color: '#fff' }]}>{step < 3 ? 'Continue' : saving ? 'Booking…' : 'Confirm and Pay'}</ThemedText>
         </Pressable>
       </View>
     </ThemedView>
