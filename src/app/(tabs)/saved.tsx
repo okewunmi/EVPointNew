@@ -283,7 +283,7 @@ export default function SavedScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, marginBottom: 16 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, marginBottom: 28 },
   logo: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontSize: 22, lineHeight: 28, fontWeight: '700' },
   list: { paddingHorizontal: 20, paddingBottom: 20, gap: 16 },

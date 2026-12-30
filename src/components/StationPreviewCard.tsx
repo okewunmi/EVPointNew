@@ -117,13 +117,23 @@ const openDetails = () =>
 }
 
 const styles = StyleSheet.create({
-  card: { marginHorizontal: 16, marginBottom: 12, borderRadius: 24, paddingHorizontal: 20, paddingBottom: 20, elevation: 8, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 16, shadowOffset: { width: 0, height: 4 } },
+  card: { marginHorizontal: 16, marginBottom: 12, borderRadius: 20, paddingHorizontal: 20, paddingBottom: 20, elevation: 8, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 16, shadowOffset: { width: 0, height: 4 } },
   handleArea: { alignItems: 'center', paddingVertical: 10 },
   handle: { width: 36, height: 4, borderRadius: 2 },
   headerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   name: { fontSize: 20, lineHeight: 26, fontWeight: '700' },
   address: { opacity: 0.6, marginTop: 4, fontSize: 14 },
-  directionBtn: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', elevation: 6, shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
+  directionBtn: {
+    width: 45,
+    height: 45,
+    borderRadius: 35,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 4,
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+  },
   ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 8 },
   rating: { fontWeight: '700', fontSize: 14, marginRight: 6 },
   muted: { opacity: 0.6, fontSize: 14, marginLeft: 4 },
@@ -135,7 +145,7 @@ const styles = StyleSheet.create({
   plugs: { flex: 1, flexDirection: 'row', gap: 8 },
   chargerText: { fontWeight: '700', fontSize: 14 },
   buttonRow: { flexDirection: 'row', gap: 12, borderTopWidth: 1, paddingTop: 16 },
-  btn: { flex: 1, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  btn: { flex: 1, height: 40, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   viewBtn: { borderWidth: 2 },
-  btnText: { fontWeight: '700', fontSize: 16 },
+  btnText: { fontWeight: '500', fontSize: 14 },
 });
