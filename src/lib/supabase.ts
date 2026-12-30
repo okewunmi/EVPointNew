@@ -26,12 +26,15 @@ export async function getProfile(userId: string) {
 export async function upsertProfile(
   userId: string,
   fields: Partial<{
-    full_name: string;
-    email: string;
-    gender: string;
-    date_of_birth: string;
-    avatar_url: string;
-  }>
+  full_name: string;
+  email: string;
+  gender: string;
+  date_of_birth: string;
+  avatar_url: string;
+  phone: string;
+  street_address: string;
+  country: string;
+}>
 ) {
   const { data, error } = await supabase
     .from('profiles')
@@ -68,13 +71,53 @@ export async function getTrims(modelId: string) {
   return { data, error };
 }
 
+// export async function addUserVehicle(userId: string, brand: string, model: string, trim: string | null) {
+//   const { data, error } = await supabase
+//     .from('user_vehicles')
+//     .insert({ user_id: userId, brand_name: brand, model_name: model, trim_name: trim })
+//     .select()
+//     .single();
+//   return { data, error };
+// }
+
 export async function addUserVehicle(userId: string, brand: string, model: string, trim: string | null) {
+  const { count } = await supabase
+    .from('user_vehicles')
+    .select('*', { count: 'exact', head: true })
+    .eq('user_id', userId);
+
   const { data, error } = await supabase
     .from('user_vehicles')
-    .insert({ user_id: userId, brand_name: brand, model_name: model, trim_name: trim })
+    .insert({
+      user_id: userId,
+      brand_name: brand,
+      model_name: model,
+      trim_name: trim,
+      is_active: (count ?? 0) === 0,
+    })
     .select()
     .single();
   return { data, error };
+}
+
+export async function getUserVehicles(userId: string) {
+  const { data, error } = await supabase
+    .from('user_vehicles')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: true });
+  return { data: data ?? [], error };
+}
+
+export async function setActiveVehicle(userId: string, vehicleId: string) {
+  await supabase.from('user_vehicles').update({ is_active: false }).eq('user_id', userId);
+  const { error } = await supabase.from('user_vehicles').update({ is_active: true }).eq('id', vehicleId);
+  return { error };
+}
+
+export async function deleteUserVehicle(vehicleId: string) {
+  const { error } = await supabase.from('user_vehicles').delete().eq('id', vehicleId);
+  return { error };
 }
 
 export async function getNearbyStations() {
