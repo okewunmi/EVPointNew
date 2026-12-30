@@ -5,6 +5,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
+import CancelSheet, { canCancel } from '@/components/CancelSheet';
 import { useAuth } from '@/context/AuthContext';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import { supabase } from '@/lib/supabase';
@@ -41,6 +42,7 @@ export default function MyBookingsScreen() {
   const [search, setSearch] = useState<string | null>(null); // null: search box hidden
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [cancelId, setCancelId] = useState<string | null>(null);
 
   const green = useThemeColor({}, 'button');
   const text = useThemeColor({}, 'text');
@@ -94,7 +96,6 @@ export default function MyBookingsScreen() {
     const start = new Date(item.starts_at);
     const { label, color } = badge(item);
     const current = tabFor(item);
-    const needsPayment = current === 'Upcoming' && ['awaiting_payment', 'rejected'].includes(item.status);
     const divider = <View style={{ height: 1, backgroundColor: border }} />;
 
     return (
@@ -138,8 +139,8 @@ export default function MyBookingsScreen() {
         {divider}
 
         <View style={{ flexDirection: 'row', gap: 12 }}>
-          {button('View', false, () => router.push({ pathname: '/payment/[id]', params: { id: item.id } }))}
-          {needsPayment && button('Pay Now', true, () => router.push({ pathname: '/payment/[id]', params: { id: item.id } }))}
+          {current === 'Upcoming' && canCancel(item.status) && button('Cancel Booking', false, () => setCancelId(item.id))}
+          {button('View', current === 'Upcoming', () => router.push({ pathname: '/booking-details/[id]', params: { id: item.id } }))}
           {current === 'Completed' && button('Book Again', true, () =>
             router.push({ pathname: '/book/[id]', params: { id: item.station_id, chargerId: item.charger_id } }))}
         </View>
@@ -181,6 +182,7 @@ export default function MyBookingsScreen() {
             {loading ? 'Loading…' : query ? 'No matching bookings.' : `No ${tab.toLowerCase()} bookings.`}
           </ThemedText>
         } />
+      <CancelSheet id={cancelId} onClose={() => setCancelId(null)} />
     </ThemedView>
   );
 }

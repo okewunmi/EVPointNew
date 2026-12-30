@@ -143,3 +143,4 @@ const styles = StyleSheet.create({
   sheetBtn: { flex: 1, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   sheetBtnText: { fontWeight: '700', fontSize: 15 },
 });
+// on the account tab, while trying to edit the personal info, i notice that while input the street, i hardly see the input bos or the result of what im typing the keyboard cover it, also , i dont suppose to be typing the country , i should be able to select from list of contries. then we complet the remaining screen for the account tab. Next batch: Security (toggles), Language, Help Center (FAQ + contact), Privacy Policy and About.
