@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Alert,FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -139,7 +139,11 @@ export default function MyBookingsScreen() {
         {divider}
 
         <View style={{ flexDirection: 'row', gap: 12 }}>
-          {current === 'Upcoming' && canCancel(item.status) && button('Cancel Booking', false, () => setCancelId(item.id))}
+          {/* {current === 'Upcoming' && canCancel(item.status) && button('Cancel Booking', false, () => setCancelId(item.id))} */}
+          {current === 'Upcoming' && button('Cancel Booking', false, () =>
+            canCancel(item.status)
+              ? setCancelId(item.id)
+              : Alert.alert('Payment already sent', 'Please contact the station to cancel and arrange a refund.'))}
           {button('View', current === 'Upcoming', () => router.push({ pathname: '/booking-details/[id]', params: { id: item.id } }))}
           {current === 'Completed' && button('Book Again', true, () =>
             router.push({ pathname: '/book/[id]', params: { id: item.station_id, chargerId: item.charger_id } }))}
