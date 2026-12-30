@@ -1,8 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, StyleSheet, TextInput, TextInputProps, View } from 'react-native';
+import { Alert, FlatList, Image, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, TextInput, TextInputProps, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { COUNTRIES } from '@/constants/Countries';
 import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 import { useAuth } from '@/context/AuthContext';
@@ -41,6 +42,8 @@ export default function PersonalInfoScreen() {
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
   const [editing, setEditing] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [search, setSearch] = useState('');
   const [saving, setSaving] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [form, setForm] = useState({
@@ -111,10 +114,11 @@ export default function PersonalInfoScreen() {
         </Pressable>
       </View>
 
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <ScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 120 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
       >
         {avatarUrl ? (
           <Image source={{ uri: avatarUrl }} style={styles.avatar} />
@@ -165,7 +169,11 @@ export default function PersonalInfoScreen() {
           keyboardType="numbers-and-punctuation"
         />
         <Field label="Street Address" value={form.street_address} onChangeText={set('street_address')} editable={editing} />
-        <Field label="Country" value={form.country} onChangeText={set('country')} editable={editing} />
+        <Pressable disabled={!editing} onPress={() => { setSearch(''); setPicking(true); }}>
+          <View pointerEvents="none">
+            <Field label="Country" value={form.country} placeholder="Select your country" editable={false} />
+          </View>
+        </Pressable>
       </ScrollView>
 
       {editing && (
@@ -175,6 +183,27 @@ export default function PersonalInfoScreen() {
           </Pressable>
         </View>
       )}
+      </KeyboardAvoidingView>
+
+      <Modal visible={picking} animationType="slide" onRequestClose={() => setPicking(false)}>
+        <ThemedView style={{ flex: 1, paddingTop: insets.top + 16, paddingHorizontal: 20 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <TextInput value={search} onChangeText={setSearch} placeholder="Search country" placeholderTextColor="#999"
+              style={[styles.input, { flex: 1, color: text, borderBottomColor: green }]} />
+            <Pressable hitSlop={12} onPress={() => setPicking(false)}><Ionicons name="close" size={26} color={text} /></Pressable>
+          </View>
+          <FlatList
+            data={COUNTRIES.filter((c) => c.toLowerCase().includes(search.trim().toLowerCase()))}
+            keyExtractor={(c) => c}
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
+            renderItem={({ item }) => (
+              <Pressable style={{ paddingVertical: 14 }} onPress={() => { set('country')(item); setPicking(false); }}>
+                <ThemedText style={item === form.country && { color: green }}>{item}</ThemedText>
+              </Pressable>
+            )} />
+        </ThemedView>
+      </Modal>
     </ThemedView>
   );
 }
@@ -189,7 +218,7 @@ const styles = StyleSheet.create({
   input: { borderBottomWidth: 1, paddingVertical: 10, fontSize: 16, fontWeight: '500' },
   chips: { flexDirection: 'row', gap: 10, marginTop: 10 },
   chip: { borderWidth: 1, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 18 },
-  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 20, borderTopWidth: 1 },
+  footer: { padding: 20, borderTopWidth: 1 },
   saveBtn: { height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   saveText: { color: '#fff', fontWeight: '700', fontSize: 16 },
 });

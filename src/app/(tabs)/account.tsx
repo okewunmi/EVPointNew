@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Alert, Image, Modal, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,8 +10,6 @@ import { useAuth } from '@/context/AuthContext';
 import { useAppTheme } from '@/context/ThemeContext';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import { getProfile, supabase } from '@/lib/supabase';
-
-const soon = () => Alert.alert('Coming soon');
 
 export default function AccountScreen() {
   const { user, signOut } = useAuth();
@@ -77,8 +75,8 @@ export default function AccountScreen() {
 
         <View style={[styles.divider, { backgroundColor: border }]} />
         <MenuRow icon="person-outline" label="Personal Info" onPress={() => router.push('/settings/personal-info')} />
-        <MenuRow icon="shield-checkmark-outline" label="Security" onPress={soon} />
-        <MenuRow icon="list-outline" label="Language" value="English (US)" onPress={soon} />
+        <MenuRow icon="shield-checkmark-outline" label="Security" onPress={() => router.push('/settings/security')} />
+        <MenuRow icon="list-outline" label="Language" value="English (US)" onPress={() => router.push('/settings/language')} />
         <MenuRow
           icon="eye-outline"
           label="Dark Mode"
@@ -93,9 +91,9 @@ export default function AccountScreen() {
         />
 
         <View style={[styles.divider, { backgroundColor: border }]} />
-        <MenuRow icon="document-text-outline" label="Help Center" onPress={soon} />
-        <MenuRow icon="lock-closed-outline" label="Privacy Policy" onPress={soon} />
-        <MenuRow icon="information-circle-outline" label="About EVPoint" onPress={soon} />
+        <MenuRow icon="document-text-outline" label="Help Center" onPress={() => router.push('/settings/help')} />
+        <MenuRow icon="lock-closed-outline" label="Privacy Policy" onPress={() => router.push('/settings/privacy')} />
+        <MenuRow icon="information-circle-outline" label="About EVPoint" onPress={() => router.push('/settings/about')} />
         <MenuRow icon="log-out-outline" label="Logout" danger onPress={() => setConfirmLogout(true)} />
       </ScrollView>
 
