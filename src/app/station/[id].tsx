@@ -1,3 +1,5 @@
+import { DARK_MAP_STYLE } from '@/constants/MapStyle';
+import { useAppTheme } from '@/context/ThemeContext';
 import React, { useState, useEffect } from 'react';
 import { ScrollView, Pressable, Image, StyleSheet, View, Share, ActivityIndicator } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
@@ -23,6 +25,7 @@ const AMENITY_ICONS: Record<string, keyof typeof MaterialCommunityIcons.glyphMap
 };
 
 export default function StationDetailScreen() {
+  const { theme } = useAppTheme();
 const { id, tab, data } = useLocalSearchParams<{ id: string; tab?: (typeof TABS)[number]; data?: string }>();
   const { user } = useAuth();
   const { coords } = useLocationPermission();
@@ -217,7 +220,11 @@ const [toast, setToast] = useState('');
               <ThemedText style={styles.section}>Location</ThemedText>
               <ThemedText style={styles.muted}>{station.city}, {station.address}</ThemedText>
               <View style={styles.mapBox}>
-                <MapView style={{ flex: 1 }} liteMode scrollEnabled={false} zoomEnabled={false}
+                <MapView
+                  key={theme}
+                  userInterfaceStyle={theme}
+                  customMapStyle={theme === 'dark' ? DARK_MAP_STYLE : []}
+                  style={{ flex: 1 }} liteMode scrollEnabled={false} zoomEnabled={false}
                   initialRegion={{ ...point, latitudeDelta: 0.008, longitudeDelta: 0.008 }}>
                   <Marker coordinate={point} pinColor={green} />
                 </MapView>

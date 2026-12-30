@@ -1,3 +1,5 @@
+import { DARK_MAP_STYLE } from '@/constants/MapStyle';
+import { useAppTheme } from '@/context/ThemeContext';
 import { StyleSheet, Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import MapView, { Marker, Polyline } from 'react-native-maps';
@@ -8,6 +10,7 @@ import { Image } from 'react-native';
 import React from 'react';
 
 export default function RouteActiveScreen() {
+  const { theme } = useAppTheme();
   const { coords } = useLocationPermission();
   const buttonColor = useThemeColor({}, 'button');
 
@@ -16,7 +19,11 @@ export default function RouteActiveScreen() {
 
   return (
     <View style={styles.container}>
-      <MapView style={StyleSheet.absoluteFill} initialRegion={{ ...origin, latitudeDelta: 0.03, longitudeDelta: 0.03 }}>
+      <MapView
+        key={theme}
+        userInterfaceStyle={theme}
+        customMapStyle={theme === 'dark' ? DARK_MAP_STYLE : []}
+        style={StyleSheet.absoluteFill} initialRegion={{ ...origin, latitudeDelta: 0.03, longitudeDelta: 0.03 }}>
         <Marker coordinate={origin}>
           <Image source={require('@/assets/images/icon.png')} style={styles.carIcon} />
           {/* <Image source={require('@/assets/images/car-top-icon.png')} style={styles.carIcon} /> */}
