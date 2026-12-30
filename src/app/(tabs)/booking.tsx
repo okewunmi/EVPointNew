@@ -138,8 +138,8 @@ export default function MyBookingsScreen() {
         </View>
         {divider}
 
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          {/* {current === 'Upcoming' && canCancel(item.status) && button('Cancel Booking', false, () => setCancelId(item.id))} */}
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+       
           {current === 'Upcoming' && button('Cancel Booking', false, () =>
             canCancel(item.status)
               ? setCancelId(item.id)
@@ -153,14 +153,14 @@ export default function MyBookingsScreen() {
   };
 
   return (
-    <ThemedView style={{ flex: 1, paddingTop: insets.top + 12 }}>
+    <ThemedView style={{ flex: 1, paddingTop: insets.top + 20 }}>
       <View style={[styles.row, { paddingHorizontal: 20 }]}>
         <View style={[styles.logo, { backgroundColor: green }]}>
           <Ionicons name="flash" size={18} color="#fff" />
         </View>
         <ThemedText style={styles.title}>My Booking</ThemedText>
         <Pressable accessibilityLabel="Search" hitSlop={12} onPress={() => setSearch(search === null ? '' : null)}>
-          <Ionicons name={search === null ? 'search-outline' : 'close'} size={28} color={text} />
+          <Ionicons name={search === null ? 'search-outline' : 'close'} size={24} color={text} />
         </Pressable>
       </View>
 
@@ -194,23 +194,23 @@ export default function MyBookingsScreen() {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   logo: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontSize: 24, lineHeight: 30, fontWeight: '700' },
+  title: { flex: 1, fontSize: 20, lineHeight: 28, fontWeight: '500' },
   input: { marginHorizontal: 20, marginTop: 12, height: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14 },
   tabs: { flexDirection: 'row', paddingHorizontal: 20, marginTop: 16 },
   tab: { flex: 1, alignItems: 'center', paddingVertical: 12, borderBottomWidth: 3 },
-  tabText: { fontSize: 17, fontWeight: '600' },
+  tabText: { fontSize: 16, fontWeight: '500' },
   card: { borderWidth: 1, borderRadius: 24, padding: 18, gap: 16 },
-  bold: { fontWeight: '700' },
+  bold: { fontWeight: '500' },
   badge: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 8 },
   badgeText: { color: '#fff', fontSize: 12, fontWeight: '600' },
   name: { fontSize: 19, lineHeight: 25, fontWeight: '700' },
   label: { fontSize: 13, lineHeight: 20, opacity: 0.6 },
   navigate: {
-    width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center',
+    width: 40, height: 40, borderRadius: 25, alignItems: 'center', justifyContent: 'center',
     shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4,
   },
   column: { flex: 1, paddingHorizontal: 8, gap: 6 },
-  value: { fontSize: 16, fontWeight: '700' },
-  button: { flex: 1, height: 44, borderRadius: 22, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  value: { fontSize: 14, fontWeight: '700' },
+  button: { flex: 1, height: 36, borderRadius: 22, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   error: { color: RED, paddingHorizontal: 20, paddingTop: 12 },
 });
