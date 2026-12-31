@@ -1,5 +1,5 @@
 import 'react-native-url-polyfill/auto';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { secureStorage } from './secureStorage';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
@@ -7,7 +7,7 @@ const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: AsyncStorage,
+    storage: secureStorage,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
@@ -121,7 +121,7 @@ export async function deleteUserVehicle(vehicleId: string) {
 }
 
 export async function getNearbyStations() {
-  const { data, error } = await supabase.from('stations').select('*');
+  const { data, error } = await supabase.from('stations').select('*').limit(500);
   return { data, error };
 }
 
@@ -203,10 +203,11 @@ export async function isFavorited(userId: string, stationId: string) {
 
 export async function getStationReviews(stationId: string, sortBy: 'newest' | 'oldest' = 'newest') {
   const { data, error } = await supabase
-    .from('reviews')
-    .select('*, profiles(full_name, avatar_url)')
+    .from('review_feed')
+    .select('*')
     .eq('station_id', stationId)
-    .order('created_at', { ascending: sortBy === 'oldest' });
+    .order('created_at', { ascending: sortBy === 'oldest' })
+    .limit(50);
   return { data, error };
 }
 
@@ -227,18 +228,6 @@ export async function createReview(stationId: string, userId: string, rating: nu
     .insert({ station_id: stationId, user_id: userId, rating, comment })
     .select()
     .single();
-
-  if (!error) {
-    // Recalculate and update station's aggregate rating/count
-    const { data: allReviews } = await supabase.from('reviews').select('rating').eq('station_id', stationId);
-    if (allReviews && allReviews.length > 0) {
-      const avg = allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length;
-      await supabase
-        .from('stations')
-        .update({ rating: Math.round(avg * 10) / 10, review_count: allReviews.length })
-        .eq('id', stationId);
-    }
-  }
 
   return { data, error };
 } 
@@ -266,23 +255,16 @@ export async function getFilteredStations(filters: {
 export async function getFavoriteStations(userId: string) {
   const { data, error } = await supabase
     .from('favorites')
-    .select('station_id, stations(*)')
+    .select('station_id, stations(*, chargers(count))')
     .eq('user_id', userId)
     .order('created_at', { ascending: false });
 
   if (error || !data) return { data: [], error };
 
-  // Get charger counts for each station
-  const stations = data.map((f: any) => f.stations).filter(Boolean);
-  const stationsWithChargerCount = await Promise.all(
-    stations.map(async (station: any) => {
-      const { count } = await supabase
-        .from('chargers')
-        .select('*', { count: 'exact', head: true })
-        .eq('station_id', station.id);
-      return { ...station, charger_count: count ?? 0 };
-    })
-  );
-
-  return { data: stationsWithChargerCount, error: null };
+  // One request for the stations and their charger counts
+  const stations = data
+    .map((f: any) => f.stations)
+    .filter(Boolean)
+    .map((st: any) => ({ ...st, charger_count: st.chargers?.[0]?.count ?? 0 }));
+  return { data: stations, error: null };
 }
